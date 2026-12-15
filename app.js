@@ -30,3 +30,6 @@ if('ResizeObserver' in window)new ResizeObserver(updateStickyHeight).observe($('
 
 function applyCardLayout(){const c=$('content');c.classList.toggle('card-grid',['周遊','特典','フード'].includes(tab));c.dataset.columns=localStorage.getItem('en-card-columns')||'auto';if(tab==='設定'){const a=document.createElement('article');a.innerHTML='<h2>表示設定（この端末のみ）</h2><label for="cardColumns">一覧の列数</label><select id="cardColumns"><option value="auto">自動</option><option value="1">1列</option><option value="2">2列</option><option value="3">3列</option></select><p><small>狭い画面では読みやすさのため1列に戻ります。</small></p>';c.append(a);$('cardColumns').value=c.dataset.columns;}}
 document.addEventListener('change',e=>{if(e.target.id==='cardColumns'){localStorage.setItem('en-card-columns',e.target.value);$('content').dataset.columns=e.target.value;}});
+
+// Visible feedback even for dynamically generated buttons.
+let noticeTimer;document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),180);if(['login','logout','join','createEvent','commitImport','save','refresh','update'].includes(b.id)){let n=document.getElementById('actionNotice');n.textContent='操作を受け付けました';n.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.hidden=true,1300)}},true);
