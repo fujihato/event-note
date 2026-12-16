@@ -40,3 +40,5 @@ document.addEventListener('change',e=>{if(e.target.id==='cardColumns'){localStor
 let noticeTimer;document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),180);if(['login','logout','join','createEvent','commitImport','save','refresh','update'].includes(b.id)){let n=document.getElementById('actionNotice');n.textContent='操作を受け付けました';n.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.hidden=true,1300)}},true);
 
 document.addEventListener('input',e=>{if(e.target.id==='goodsSearch'){goodsQuery=e.target.value;filterGoods()}});document.addEventListener('change',e=>{if(e.target.id==='goodsOnly'){goodsOnly=e.target.checked;filterGoods()}});
+
+document.addEventListener('error',e=>{let img=e.target;if(img.tagName!=='IMG'||img.dataset.failedImage)return;img.dataset.failedImage='1';img.alt='画像を取得できません';img.classList.add('image-unavailable');let b=img.closest('.item-thumb');if(b){b.disabled=true;img.alt='画像なし'}},true);
